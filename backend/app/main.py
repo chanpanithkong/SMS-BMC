@@ -18,8 +18,10 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    # PostgreSQL schema comes from Alembic, which also installs RLS and the audit trigger
+    if engine.dialect.name == "sqlite":
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
     async with AsyncSessionLocal() as session:
         await seed_database(session)
     yield

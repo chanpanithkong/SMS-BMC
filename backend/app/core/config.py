@@ -11,6 +11,8 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "postgresql+asyncpg://sms_user:sms_pass@postgres:5432/sms_bmc"
     DATABASE_SYNC_URL: str = "postgresql+psycopg2://sms_user:sms_pass@postgres:5432/sms_bmc"
+    # Restricted role the app switches to on connect; superusers and owners bypass RLS
+    DB_APP_ROLE: str = "sms_app"
 
     REDIS_URL: str = "redis://redis:6379/0"
 

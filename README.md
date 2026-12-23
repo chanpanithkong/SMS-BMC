@@ -16,6 +16,8 @@ Production-ready full-stack School Management System built from `docs/School_Man
 docker compose up -d --build
 ```
 
+The backend container runs `alembic upgrade head` before starting, on new and existing databases. This installs the RLS policies, the audit-log trigger and the restricted `sms_app` role that the API and worker switch to (PostgreSQL superusers and table owners bypass RLS). When running the backend against PostgreSQL without Docker, run `alembic upgrade head` first.
+
 ### Live URLs
 
 | Service | URL |
@@ -48,6 +50,9 @@ docker compose up -d --build
 cd backend
 python -m alembic history
 python -m pytest -v
+
+# RLS and audit-log checks need a disposable, empty PostgreSQL database (skipped otherwise)
+# TEST_POSTGRES_URL=postgresql://user:pass@localhost:5432/scratch python -m pytest tests/test_postgres_security.py
 
 # Frontend TypeScript strict checks
 pnpm --dir frontend-web exec tsc --noEmit
